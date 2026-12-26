@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ပညာရှာသူတို့ဝိုင်းကူ | Educational Tools Portal</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --primary: #1a56db;
+      --primary-dark: #1e40af;
+      --accent: #0f766e;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Pyidaungsu", "Noto Sans Myanmar", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #0f766e);
+      color: #fff;
+      padding: 28px 16px;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      letter-spacing: 0.3px;
+    }
+    header p {
+      margin: 0 auto;
+      max-width: 720px;
+      opacity: 0.92;
+      font-size: 0.98rem;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 4px;
+    }
+    .kpi-value {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .kpi-card.accent .kpi-value { color: var(--accent); }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .panel-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    .chart-row {
+      display: grid;
+      grid-template-columns: 200px 1fr 48px;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 0.92rem;
+    }
+    .chart-track {
+      background: #e5e7eb;
+      border-radius: 999px;
+      height: 14px;
+      overflow: hidden;
+    }
+    .chart-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .chart-count {
+      text-align: right;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .controls input[type="search"],
+    .controls select {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: #fff;
+    }
+    .controls input[type="search"] { flex: 1 1 260px; }
+    .controls select { flex: 0 1 240px; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .tool-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      background: #e0e7ff;
+      color: #1e40af;
+    }
+    .badge.apk { background: #dcfce7; color: #166534; }
+    .badge.excel { background: #fef3c7; color: #92400e; }
+    .badge.ebook { background: #f3e8ff; color: #6b21a8; }
+
+    .tool-title {
+      margin: 0 0 6px;
+      font-size: 1.04rem;
+      font-weight: 700;
+    }
+    .tool-cat {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .tool-desc {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .tool-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .btn {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+    }
+    .btn:hover { background: var(--primary-dark); }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      grid-column: 1 / -1;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px 16px 32px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+
+    @media (max-width: 560px) {
+      .chart-row { grid-template-columns: 130px 1fr 38px; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Helping those who seek knowledge</h1>
+    <p>Web Application၊ APK နှင့် Single-File HTML/CSS/JS ပညာရပ်ဆိုင်ရာ ကိရိယာများကို တစ်နေရာတည်းတွင် ရှာဖွေလေ့လာနိုင်သည့် စာရင်းအင်းနှင့် Portal စာမျက်နှာ</p>
+  </header>
+
+  <main class="container">
+    <section class="kpi-grid" aria-label="Key Statistics">
+      <div class="kpi-card">
+        <div class="kpi-label">စုစုပေါင်း Tool အရေအတွက်</div>
+        <div class="kpi-value" id="kpiTotal">0</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Single-HTML / Web App</div>
+        <div class="kpi-value" id="kpiWeb">0</div>
+      </div>
+      <div class="kpi-card accent">
+        <div class="kpi-label">Android APK များ</div>
+        <div class="kpi-value" id="kpiApk">0</div>
+      </div>
+      <div class="kpi-card accent">
+        <div class="kpi-label">မိမိဖွင့်ကြည့်ခဲ့သည့်အကြိမ် (Local)</div>
+        <div class="kpi-value" id="kpiClicks">0</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2 class="panel-title">ကဏ္ဍအလိုက် Tool အရေအတွက် ပြဇယား</h2>
+        <button class="btn-outline" id="resetStatsBtn" type="button">Local Stats ပြန်ရှင်းမည်</button>
+      </div>
+      <div id="categoryChart"></div>
+    </section>
+
+    <section class="panel">
+      <div class="controls">
+        <input type="search" id="searchInput" placeholder="Tool အမည်၊ အကြောင်းအရာ ရှာဖွေရန်..." />
+        <select id="categorySelect">
+          <option value="All">ကဏ္ဍအားလုံး (All Categories)</option>
+        </select>
+      </div>
+
+      <div class="chips" id="typeChips">
+        <button class="chip active" data-type="All" type="button">All</button>
+        <button class="chip" data-type="Single-HTML" type="button">Single-HTML</button>
+        <button class="chip" data-type="Web App" type="button">Web App</button>
+        <button class="chip" data-type="APK" type="button">APK</button>
+        <button class="chip" data-type="Excel/VBA" type="button">Excel/VBA</button>
+        <button class="chip" data-type="ebook" type="button">ebook</button>
+      </div>
+
+      <div class="grid" id="toolGrid"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div><strong>ပညာရှာသူတို့ဝိုင်းကူ</strong></div>
+    <div>© 2026 Zaw Aung Htut. All rights reserved. | License: CC BY-NC-ND 4.0</div>
+  </footer>
+
+  <script>
+    const CATALOG = [
+      {
+        "id": "zah001",
+        "title": "MLA_Subject_Heading",
+        "category": "LIS & Subject Heading",
+        "type": "Web App",
+        "year": 2026,
+        "url": "https://zawaunghtut.github.io/MLA_Subject_Heading/",
+        "summary": "Digital Subject Heading tool — မြန်မာ ပညာရပ်ခေါင်းစဉ် (MLA) — Subject Heading Search"
+      },
+      {
+        "id": "zah002",
+        "title": "Library-4.0-Ebook: All for All for Library-4.0-Digital ebook",
+        "category": "LIS ebook",
+        "type": "ebook",
+        "year": 2026,
+        "url": "https://zawaunghtut.github.io/Library-4.0-Ebook/",
+        "summary": "Digital tool — Zawaunghtut/Library-4.0-Ebook: All for All for Library-4.0-Digital ebook"
+      },
+      {
+        "id": "zah003",
+        "title": "Library_POS: User-Friendly",
+        "category": "LIS POS",
+        "type": "Single-HTML",
+        "year": 2026,
+        "url": "https://zawaunghtut.github.io/Library_POS/",
+        "summary": "Digital tool — Zawaunghtut/Library_POS: User-Friendly ဖြစ်ခြင်း: လက်ဖက်ရည်၊ ကော်ဖီနဲ့ မုန့်အမျိုးအစားတွေကို အလွယ်တကူ ရွေးချယ်နိုင်တဲ့ Interface။"
+      },
+      {
+        "id": "zah004",
+        "title": "DDC_Quiz: Dewey Decimal Classification System",
+        "category": "History",
+        "type": "Web App",
+        "year": 2026,
+        "url": "https://zawaunghtut.github.io/DDC_Quiz/",
+        "summary": "Digital tool — Zawaunghtut/DDC_Quiz: Dewey Decimal Classification System"
+      },
+      {
+        "id": "zah005",
+        "title": "Burma_History_Dynastry",
+        "category": "Biography",
+        "type": "Web App",
+        "year": 2026,
+        "url": "https://zawaunghtut.github.io/Burma_History_Dynastry/",
+        "summary": "Digital tool — Zawaunghtut/Burma_History_Dynastry: ✨ ထူးခြားချက်များ * မင်းဆက်စုံလင်မှု: တကောင်းခေတ်မှသည် ကုန်းဘောင်ခေတ်အထိ မင်းဆက်ပေါင်းများစွာကို စုစည်းဖော်ပြထားသည်။ * မြန်ဆန်သော ရှာဖွေမှုစနစ်: Search Box တွင် မင်းအမည် သို့မဟုတ် ခေတ်အမည်ကို ရိုက်ထည့်ရုံဖြင့် အလွယ်တကူ ရှာဖွေနိုင်သည်။ * Responsive Design: ဖုန်း၊ Tablet၊ ကွန်ပျူတာ အားလုံးတွင် ကြည့်ရှုရ အဆင်ပြေအောင် ဖန်တီးထားသည်။"
+      },
+      {
+        "id": "zah006",
+        "title": "Who-s-Who-in-Burma",
+        "category": "Biography",
+        "type": "Web App",
+        "year": 2026,
+        "url": "https://zawaunghtut.github.io/Who-s-Who-in-Burma/",
+        "summary": "Digital tool — Zawaunghtut/Who-s-Who-in-Burma: over 50 persons in Burma"
+      },
+      {
+        "id": "zah007",
+        "title": "First-Myanmar-Person",
+        "category": "Reference",
+        "type": "Web App",
+        "year": 2026,
+        "url": "https://zawaunghtut.github.io/First-Myanmar-Person/",
+        "summary": "Digital tool — Zawaunghtut/First-Myanmar-Person: မြန်မာလူသား ပထမဆုံးများ"
+      },
+      {
+        "id": "zah008",
+        "title": "Quick_Reference_Assistant",
+        "category": "Reference",
+        "type": "Web App",
+        "year": 2026,
+        "url": "https://zawaunghtut.github.io/Quick_Reference_Assistant/",
+        "summary": "Digital tool — Zawaunghtut/Quick_Reference_Assistant"
+      },
+      {
+        "id": "zah009",
+        "title": "Myanmar-Studies-DDC-Reference-Assistant",
+        "category": "Reference",
+        "type": "Web App",
+        "year": 2026,
+        "url": "https://zawaunghtut.github.io/Myanmar-Studies-DDC-Reference-Assistant/",
+        "summary": "Digital tool — Zawaunghtut/Myanmar-Studies-DDC-Reference-Assistant"
+      },
+      {
+        "id": "zah010",
+        "title": "Pitaka-Library-Reference-Assistant",
+        "category": "Reference",
+        "type": "Web App",
+        "year": 2026,
+        "url": "https://zawaunghtut.github.io/Pitaka-Library-Reference-Assistant/",
+        "summary": "Digital tool — Zawaunghtut/Pitaka-Library-Reference-Assistant"
+      }
+    ];
+
+    const STORAGE_KEY = "pyinnya_portal_stats_v1";
+    function loadStats() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+      } catch {
+        return {};
+      }
+    }
+    function saveStats(stats) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(stats));
+    }
+
+    let stats = loadStats();
+    let activeType = "All";
+
+    const kpiTotal = document.getElementById("kpiTotal");
+    const kpiWeb = document.getElementById("kpiWeb");
+    const kpiApk = document.getElementById("kpiApk");
+    const kpiClicks = document.getElementById("kpiClicks");
+    const categoryChart = document.getElementById("categoryChart");
+    const categorySelect = document.getElementById("categorySelect");
+    const searchInput = document.getElementById("searchInput");
+    const toolGrid = document.getElementById("toolGrid");
+    const typeChips = document.getElementById("typeChips");
+    const resetStatsBtn = document.getElementById("resetStatsBtn");
+
+    const categories = [...new Set(CATALOG.map(item => item.category))].sort();
+    categories.forEach(cat => {
+      const opt = document.createElement("option");
+      opt.value = cat;
+      opt.textContent = cat;
+      categorySelect.appendChild(opt);
+    });
+
+    function getBadgeClass(type) {
+      if (type === "APK") return "badge apk";
+      if (type === "Excel/VBA") return "badge excel";
+      if (type === "ebook") return "badge ebook";
+      return "badge";
+    }
+
+    function updateKPIsAndChart() {
+      kpiTotal.textContent = CATALOG.length;
+      kpiWeb.textContent = CATALOG.filter(i => i.type === "Single-HTML" || i.type === "Web App").length;
+      kpiApk.textContent = CATALOG.filter(i => i.type === "APK").length;
+
+      const totalClicks = Object.values(stats).reduce((sum, s) => sum + (s.count || 0), 0);
+      kpiClicks.textContent = totalClicks;
+
+      const counts = {};
+      CATALOG.forEach(i => { counts[i.category] = (counts[i.category] || 0) + 1; });
+      const maxCount = Math.max(...Object.values(counts), 1);
+
+      categoryChart.innerHTML = Object.entries(counts)
+        .sort((a, b) => b[1] - a[1])
+        .map(([cat, count]) => {
+          const pct = Math.round((count / maxCount) * 100);
+          return `
+            <div class="chart-row">
+              <div>${cat}</div>
+              <div class="chart-track"><div class="chart-fill" style="width:${pct}%"></div></div>
+              <div class="chart-count">${count}</div>
+            </div>
+          `;
+        }).join("");
+    }
+
+    function renderTools() {
+      const q = searchInput.value.trim().toLowerCase();
+      const cat = categorySelect.value;
+
+      const filtered = CATALOG.filter(item => {
+        const matchType = activeType === "All" || item.type === activeType;
+        const matchCat = cat === "All" || item.category === cat;
+        const matchQuery = !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.summary.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q);
+        return matchType && matchCat && matchQuery;
+      });
+
+      if (!filtered.length) {
+        toolGrid.innerHTML = `<div class="empty">ရှာဖွေမှုနှင့် ကိုက်ညီသော Tool မတွေ့ပါ။</div>`;
+        return;
+      }
+
+      toolGrid.innerHTML = filtered.map(item => {
+        const itemStat = stats[item.id] || { count: 0 };
+        return `
+          <article class="tool-card">
+            <div>
+              <div class="tool-meta">
+                <span class="${getBadgeClass(item.type)}">${item.type}</span>
+                <span style="font-size:0.8rem;color:#6b7280;">${item.year}</span>
+              </div>
+              <div class="tool-cat">${item.category}</div>
+              <h3 class="tool-title">${item.title}</h3>
+              <p class="tool-desc">${item.summary}</p>
+            </div>
+            <div class="tool-footer">
+              <span>ဖွင့်ကြည့်မှု: <strong>${itemStat.count}</strong> ကြိမ်</span>
+              <a class="btn" href="${item.url}" target="_blank" rel="noopener" data-id="${item.id}">ဖွင့်မည်</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    toolGrid.addEventListener("click", (e) => {
+      const link = e.target.closest("a[data-id]");
+      if (!link) return;
+      const id = link.dataset.id;
+      const current = stats[id] || { count: 0, lastOpened: null };
+      stats[id] = {
+        count: current.count + 1,
+        lastOpened: new Date().toISOString()
+      };
+      saveStats(stats);
+      updateKPIsAndChart();
+      renderTools();
+    });
+
+    searchInput.addEventListener("input", renderTools);
+    categorySelect.addEventListener("change", renderTools);
+
+    typeChips.addEventListener("click", (e) => {
+      const btn = e.target.closest(".chip");
+      if (!btn) return;
+      typeChips.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      btn.classList.add("active");
+      activeType = btn.dataset.type;
+      renderTools();
+    });
+
+    resetStatsBtn.addEventListener("click", () => {
+      stats = {};
+      saveStats(stats);
+      updateKPIsAndChart();
+      renderTools();
+    });
+
+    updateKPIsAndChart();
+    renderTools();
+  </script>
+</body>
+</html>
