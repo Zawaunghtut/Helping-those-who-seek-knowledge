@@ -28,21 +28,33 @@
     }
 
     header {
-      background: linear-gradient(135deg, #1e3a8a, #0f766e);
+      position: relative;
+      background:
+        linear-gradient(135deg, rgba(30, 58, 138, 0.62), rgba(15, 118, 110, 0.52)),
+        url("banner.jpg") center 72% / cover no-repeat;
+      background-color: #1e3a8a;
       color: #fff;
-      padding: 28px 16px;
+      min-height: 290px;
+      padding: 48px 16px;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
     }
     header h1 {
-      margin: 0 0 6px;
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      margin: 0 0 10px;
+      font-size: clamp(1.55rem, 3.2vw, 2.35rem);
       letter-spacing: 0.3px;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
     }
     header p {
       margin: 0 auto;
       max-width: 720px;
-      opacity: 0.92;
-      font-size: 0.98rem;
+      opacity: 0.96;
+      font-size: 1rem;
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
     }
 
     .container {
@@ -265,6 +277,7 @@
     }
 
     @media (max-width: 560px) {
+      header { min-height: 220px; padding: 36px 14px; }
       .chart-row { grid-template-columns: 130px 1fr 38px; font-size: 0.85rem; }
     }
   </style>
